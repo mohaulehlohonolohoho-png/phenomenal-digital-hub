@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>Phenomenal Kingdom | Welcome Centre</title>
+
+<style>
+:root {
+  --red: #ed1728;
+  --black: #090909;
+  --white: #ffffff;
+  --grey: #bdbdbd;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 7%;
+  border-bottom: 1px solid #292929;
+}
+
+.brand {
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.brand span {
+  color: var(--red);
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--red);
+}
+
+.hero {
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 45px;
+  padding: 65px 8%;
+  flex-wrap: wrap;
+  background:
+    radial-gradient(circle at 75% 40%, #401016 0%, transparent 40%),
+    #090909;
+}
+
+.ghost {
+  width: min(310px, 75vw);
+  filter: drop-shadow(0 0 25px #ed172855);
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.hero-text {
+  max-width: 570px;
+}
+
+.eyebrow {
+  color: var(--red);
+  font-weight: bold;
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+h1 {
+  font-size: clamp(38px, 7vw, 65px);
+  line-height: 1.05;
+  margin: 15px 0;
+}
+
+h1 span {
+  color: var(--red);
+}
+
+.hero-text p {
+  color: var(--grey);
+  margin: 18px 0 25px;
+  max-width: 500px;
+}
+
+.button {
+  display: inline-block;
+  background: var(--red);
+  color: white;
+  padding: 13px 25px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.button:hover {
+  background: #bd1020;
+}
+
+.departments {
+  padding: 65px 7%;
+  text-align: center;
+}
+
+.departments h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.intro {
+  color: var(--grey);
+  margin-bottom: 35px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  text-align: left;
+}
+
+.card {
+  display: block;
+  background: #151515;
+  border: 1px solid #303030;
+  border-radius: 10px;
+  padding: 24px;
+  color: white;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.card:hover {
+  border-color: var(--red);
+  transform: translateY(-4px);
+}
+
+.card .icon {
+  font-size: 28px;
+}
+
+.card h3 {
+  margin: 12px 0 6px;
+}
+
+.card p {
+  color: var(--grey);
+  font-size: 14px;
+}
+
+.welcome {
+  padding: 45px 8%;
+  background: #171010;
+  text-align: center;
+}
+
+.welcome p {
+  color: var(--grey);
+  max-width: 700px;
+  margin: 12px auto;
+}
+
+footer {
+  padding: 30px 15px;
+  text-align: center;
+  border-top: 1px solid #292929;
+  color: var(--grey);
+  font-size: 13px;
+}
+
+footer strong {
+  color: white;
+}
+
+@media(max-width: 650px) {
+  header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  nav a {
+    margin: 0 7px;
+    font-size: 12px;
+  }
+
+  .hero {
+    text-align: center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">PHENOMENAL <span>KINGDOM</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#departments">Departments</a>
+    <a href="wiki-board.html">Wiki Board</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+
+  <img
+    class="ghost"
+    src="assets/phenomenal-ghost.svg"
+    alt="Phenomenal Ghost holding a red balloon">
+
+  <div class="hero-text">
+    <div class="eyebrow">WELCOME TO THE KINGDOM</div>
+
+    <h1>Think Beyond.<br><span>Become Phenomenal.</span></h1>
+
+    <p>
+      Welcome to a world of creativity, knowledge, technology
+      and opportunity. Explore our departments and discover
+      what you can build.
+    </p>
+
+    <a class="button" href="#departments">Explore the Kingdom</a>
+  </div>
+
+</section>
+
+<section class="departments" id="departments">
+  <h2>Explore Our Kingdom</h2>
+  <p class="intro">Every department has its own space. Every idea has room to grow.</p>
+
+  <div class="grid">
+
+    <a class="card" href="business-hub.html">
+      <div class="icon">🏢</div>
+      <h3>Business Hub</h3>
+      <p>Business services, administration and digital solutions.</p>
+    </a>
+
+    <a class="card" href="creative-studio.html">
+      <div class="icon">🎨</div>
+      <h3>Creative Studio</h3>
+      <p>Storytelling, publishing, design and original creations.</p>
+    </a>
+
+    <a class="card" href="digital-library.html">
+      <div class="icon">📚</div>
+      <h3>Digital Library</h3>
+      <p>Explore books, publications and learning resources.</p>
+    </a>
+
+    <a class="card" href="wiki-board.html">
+      <div class="icon">🔎</div>
+      <h3>Wiki Board</h3>
+      <p>Discover knowledge, research and educational articles.</p>
+    </a>
+
+    <a class="card" href="education-centre.html">
+      <div class="icon">🎓</div>
+      <h3>Education Centre</h3>
+      <p>Learning support, homework guidance and development.</p>
+    </a>
+
+    <a class="card" href="gaming.html">
+      <div class="icon">🎮</div>
+      <h3>Phenomenal Gaming</h3>
+      <p>Gaming, entertainment and original game projects.</p>
+    </a>
+
+    <a class="card" href="technology-lab.html">
+      <div class="icon">⚙️</div>
+      <h3>Technology Lab</h3>
+      <p>Artificial intelligence, apps and digital innovation.</p>
+    </a>
+
+    <a class="card" href="remote-jobs.html">
+      <div class="icon">💼</div>
+      <h3>Remote Job Hub</h3>
+      <p>Explore career resources and work opportunities.</p>
+    </a>
+
+    <a class="card" href="workspace.html">
+      <div class="icon">🌐</div>
+      <h3>Phenomenal Workspace</h3>
+      <p>A connected environment for productivity and collaboration.</p>
+    </a>
+
+  </div>
+</section>
+
+<section class="welcome">
+  <h2>A Message from Ghosty 👻</h2>
+  <p>
+    Every great journey begins with curiosity.
+    Explore, learn, create and share. The Kingdom is built
+    for people with ideas and the courage to develop them.
+  </p>
+</section>
+</main>
+
+<footer>
+  <strong>PHENOMENAL DIGITAL & BUSINESS HUB</strong>
+  <p>Think Beyond. Build Beyond. Become Phenomenal.</p>
+  <p>© 2026 Phenomenal Digital & Business Hub.</p>
+</footer>
+
+</body>
+</html>
