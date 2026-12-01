@@ -397,11 +397,53 @@ footer strong {
 
 
 <script>
-/* GHOSTY_INTERACTION_LAYER */
+/* GHOSTY_INTERACTION_LAYER - GHOSTY 4.0 */
 (() => {
   const ghost = document.querySelector(".ghost");
   const message = document.getElementById("ghosty-message");
   if (!ghost || !message) return;
+
+  const STORAGE_KEY = "phenomenalGhostySessionV1";
+
+  function freshSession() {
+    return {
+      homeVisits: 0,
+      departments: {},
+      lastDepartment: "",
+      startedAt: new Date().toISOString(),
+      lastSeen: new Date().toISOString()
+    };
+  }
+
+  function loadSession() {
+    try {
+      const saved = sessionStorage.getItem(STORAGE_KEY);
+      if (!saved) return freshSession();
+
+      const data = JSON.parse(saved);
+      return {
+        ...freshSession(),
+        ...data,
+        departments: data.departments || {}
+      };
+    } catch (error) {
+      return freshSession();
+    }
+  }
+
+  let session = loadSession();
+
+  function saveSession() {
+    session.lastSeen = new Date().toISOString();
+    try {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+    } catch (error) {
+      console.warn("Ghosty session storage is unavailable.");
+    }
+  }
+
+  session.homeVisits++;
+  saveSession();
 
   const greetings = [
     "Well, well! A new visitor. Welcome to the Kingdom!",
@@ -413,7 +455,7 @@ footer strong {
   let hideTimer;
   let greetingIndex = 0;
 
-  function react(text) {
+  function react(text, duration = 4500) {
     message.textContent = text;
     message.classList.add("is-visible");
     ghost.classList.add("is-reacting");
@@ -422,15 +464,20 @@ footer strong {
     hideTimer = setTimeout(() => {
       message.classList.remove("is-visible");
       ghost.classList.remove("is-reacting");
-    }, 4500);
+    }, duration);
   }
 
   function greet() {
-    react(greetings[greetingIndex % greetings.length]);
+    if (session.homeVisits > 1 && greetingIndex === 0) {
+      react("Welcome back! I remember your journey in this browser session.");
+    } else {
+      react(greetings[greetingIndex % greetings.length]);
+    }
     greetingIndex++;
   }
 
   ghost.addEventListener("click", greet);
+
   ghost.addEventListener("keydown", event => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
@@ -448,6 +495,14 @@ footer strong {
     react("You found me! Press Enter or tap to say hello.");
   });
 
+  function recordDepartment(name) {
+    if (!name) return;
+
+    session.departments[name] = (session.departments[name] || 0) + 1;
+    session.lastDepartment = name;
+    saveSession();
+  }
+
   document.querySelectorAll(".card").forEach(card => {
     const title = card.querySelector("h3");
     if (!title) return;
@@ -463,6 +518,10 @@ footer strong {
     card.addEventListener("focus", () => {
       react("You've selected " + department + ". Have a look around!");
     });
+
+    card.addEventListener("click", () => {
+      recordDepartment(department);
+    });
   });
 
   document.querySelectorAll('a[href^="#"]').forEach(link => {
@@ -472,6 +531,89 @@ footer strong {
       }
     });
   });
+
+  /* GHOSTY 4.0 - VISITOR JOURNEY CONTROLS */
+  const controls = document.createElement("div");
+  controls.className = "ghosty-session-controls";
+
+  const journeyButton = document.createElement("button");
+  journeyButton.type = "button";
+  journeyButton.textContent = "My Journey";
+
+  const resetButton = document.createElement("button");
+  resetButton.type = "button";
+  resetButton.textContent = "Reset Journey";
+
+  controls.append(journeyButton, resetButton);
+  message.insertAdjacentElement("afterend", controls);
+
+  const style = document.createElement("style");
+  style.textContent = `
+    .ghosty-session-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 10px auto 16px;
+    }
+    .ghosty-session-controls button {
+      border: 1px solid #e32636;
+      border-radius: 20px;
+      padding: 8px 14px;
+      background: #111;
+      color: #fff;
+      font: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .ghosty-session-controls button:focus-visible {
+      outline: 3px solid #e32636;
+      outline-offset: 3px;
+    }
+    .ghosty-session-controls button:hover {
+      background: #e32636;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ghosty-session-controls button {
+        transition: none;
+      }
+    }
+  `;
+  document.head.appendChild(style);
+
+  journeyButton.addEventListener("click", () => {
+    const entries = Object.entries(session.departments);
+    const total = entries.reduce((sum, item) => sum + item[1], 0);
+
+    let summary = "Your Kingdom journey: " +
+      session.homeVisits + " homepage visit(s), " +
+      total + " department visit(s). ";
+
+    if (entries.length) {
+      summary += "Explored: " +
+        entries.map(([name, count]) => name + " (" + count + ")").join(", ") +
+        ". ";
+    } else {
+      summary += "You haven't explored a department yet. ";
+    }
+
+    if (session.lastDepartment) {
+      summary += "Last explored: " + session.lastDepartment + ".";
+    }
+
+    react(summary, 9000);
+  });
+
+  resetButton.addEventListener("click", () => {
+    session = freshSession();
+    session.homeVisits = 1;
+    saveSession();
+    react("Your local journey activity has been reset. A fresh adventure begins!", 6000);
+  });
+
+  if (session.homeVisits > 1) {
+    react("Welcome back! Your browser session remembers your exploration.");
+  }
 })();
 </script>
 <!-- END GHOSTY_INTERACTION_LAYER -->
