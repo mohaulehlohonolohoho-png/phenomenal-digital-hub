@@ -28,15 +28,53 @@
 
     header {
       background: #111111;
-      padding: 20px;
+      padding: 12px 16px 14px;
       text-align: center;
       border-bottom: 2px solid #e50914;
+    }
+
+    .brand-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin: 0 auto 8px;
+    }
+
+    .brand-lockup img {
+      display: block;
+      width: 140px;
+      height: 140px;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+
+    .brand-copy {
+      text-align: center;
     }
 
     .logo {
       font-size: 25px;
       font-weight: 900;
       letter-spacing: 1px;
+    }
+
+    .brand-tagline {
+      margin: 5px 0 0;
+      color: #ffffff;
+      font-size: 14px;
+    }
+
+    @media (max-width: 480px) {
+      .brand-lockup img {
+        width: 115px;
+        height: 115px;
+      }
+
+      .logo {
+        font-size: 21px;
+      }
     }
 
     .logo span,
@@ -49,7 +87,7 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 18px;
-      padding-top: 15px;
+      padding-top: 9px;
     }
 
     nav a {
@@ -63,8 +101,8 @@
     }
 
     .hero {
-      min-height: 75vh;
-      padding: 75px 20px;
+      min-height: auto;
+      padding: 42px 20px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -222,16 +260,20 @@
       color: #ffffff;
     }
     </style>
+  <link rel="icon" type="image/svg+xml" href="assets/phenomenal-ghost.svg">
 </head>
 
 <body>
 
   <header>
-    <div class="logo">
-      PHENOMENAL<span>.</span>
+    <div class="brand-lockup">
+      <img src="assets/phenomenal-ghost.svg"
+           alt="Phenomenal ghost mascot holding a red balloon">
+      <div class="brand-copy">
+        <div class="logo">PHENOMENAL<span>.</span></div>
+        <p class="brand-tagline">Digital & Business Hub</p>
+      </div>
     </div>
-
-    <p>Digital & Business Hub</p>
 
     <nav>
       <a href="#home">Home</a>
