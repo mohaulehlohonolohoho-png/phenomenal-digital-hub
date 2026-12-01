@@ -1,25 +1,145 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-  <circle cx="100" cy="100" r="94" fill="#111111" stroke="#ff202b" stroke-width="8"/>
-  <circle cx="100" cy="100" r="82" fill="#ffffff" stroke="#111111" stroke-width="4"/>
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 400 440"
+     width="400" height="440">
 
-  <!-- Balloon -->
-  <path d="M137 48 C119 48 111 62 116 76 C120 87 133 91 143 83 C155 74 153 48 137 48Z"
-        fill="#ff202b" stroke="#111111" stroke-width="3"/>
-  <path d="M135 85 Q140 93 134 105" fill="none" stroke="#111111" stroke-width="2.5"/>
-  <path d="M134 105 L130 111 L138 111Z" fill="#ff202b" stroke="#111111" stroke-width="1.5"/>
+  <defs>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
 
-  <!-- Ghost -->
-  <path d="M48 133 V88 C48 59 68 39 94 39 C120 39 139 60 139 88 V135
-           Q129 125 119 135 Q109 145 99 135 Q89 125 79 135 Q68 145 58 135Z"
-        fill="#ffffff" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+    <radialGradient id="balloonRed" cx="35%" cy="30%">
+      <stop offset="0%" stop-color="#ff7777"/>
+      <stop offset="55%" stop-color="#ff202b"/>
+      <stop offset="100%" stop-color="#b90012"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Animated balloon and attached string -->
+<g id="balloon">
+    <path d="M303 112 Q265 150 291 202 Q310 230 270 255"
+        fill="none"
+        stroke="#222222"
+        stroke-width="3"
+        stroke-linecap="round"/>
+    <animateTransform
+      attributeName="transform"
+      type="translate"
+      values="0 0; 4 -13; 0 -4; -4 -12; 0 0"
+      dur="3s"
+      repeatCount="indefinite"/>
+
+    <animateTransform
+      attributeName="transform"
+      additive="sum"
+      type="rotate"
+      values="-4 303 91; 5 303 91; -4 303 91"
+      dur="3.5s"
+      repeatCount="indefinite"/>
+
+    <path d="M303 25
+             C269 25 252 52 258 83
+             C263 110 291 125 303 131
+             C316 124 345 106 348 79
+             C352 48 334 25 303 25Z"
+          fill="url(#balloonRed)"
+          stroke="#111111"
+          stroke-width="4"/>
+
+    <ellipse cx="283" cy="53" rx="9" ry="17"
+             fill="#ffffff" opacity=".35"
+             transform="rotate(-25 283 53)"/>
+
+    <path d="M296 130 L303 140 L310 130"
+          fill="#ff202b"
+          stroke="#111111"
+          stroke-width="2"/>
+  </g>
+
+  <!-- Ghost shadow -->
+  <ellipse cx="177" cy="402" rx="105" ry="16"
+           fill="#000000" opacity=".15"
+           filter="url(#shadow)"/>
+
+  <!-- Ghost body -->
+  <path d="M79 354
+           L79 177
+           C79 102 119 57 181 57
+           C243 57 282 103 282 177
+           L282 352
+           Q261 334 243 352
+           Q222 374 202 352
+           Q180 331 160 352
+           Q139 374 118 352
+           Q98 336 79 354Z"
+        fill="#ffffff"
+        stroke="#111111"
+        stroke-width="8"
+        stroke-linejoin="round"/>
+
+  <!-- Left arm -->
+  <path d="M83 220
+           Q51 210 38 235
+           Q26 261 54 273
+           Q71 281 88 264"
+        fill="#ffffff"
+        stroke="#111111"
+        stroke-width="8"
+        stroke-linecap="round"/>
+
+  <!-- Raised right arm -->
+  <path d="M275 216
+           Q302 196 313 222
+           Q322 240 305 256
+           Q291 267 276 250"
+        fill="#ffffff"
+        stroke="#111111"
+        stroke-width="8"
+        stroke-linecap="round"/>
 
   <!-- Face -->
-  <ellipse cx="78" cy="89" rx="5" ry="8" fill="#111111"/>
-  <ellipse cx="108" cy="89" rx="5" ry="8" fill="#111111"/>
-  <path d="M86 105 Q94 114 103 105" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="143" cy="190" rx="13" ry="20" fill="#111111">
+    <animate attributeName="cx"
+      values="143;146;143;141;143"
+      dur="5s" repeatCount="indefinite"/>
+    <animate attributeName="ry"
+      values="20;1;20;20;1;20;20"
+      keyTimes="0;0.07;0.12;0.48;0.53;0.58;1"
+      dur="6.5s" repeatCount="indefinite"/>
+  </ellipse>
 
-  <!-- Hands -->
-  <path d="M49 103 Q34 95 31 108 Q29 120 46 120" fill="#ffffff" stroke="#111111" stroke-width="4"/>
-  <path d="M137 102 Q150 94 155 105 Q158 116 143 120" fill="#ffffff" stroke="#111111" stroke-width="4"/>
+  <ellipse cx="215" cy="190" rx="13" ry="20" fill="#111111">
+    <animate attributeName="cx"
+      values="215;218;215;213;215"
+      dur="5s" repeatCount="indefinite"/>
+    <animate attributeName="ry"
+      values="20;1;20;20;1;20;20"
+      keyTimes="0;0.07;0.12;0.48;0.53;0.58;1"
+      dur="6.5s" repeatCount="indefinite"/>
+  </ellipse>
+
+  <!-- Eye highlights -->
+  <circle cx="147" cy="183" r="4" fill="#ffffff">
+    <animate attributeName="cx"
+      values="147;150;147;145;147"
+      dur="5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="219" cy="183" r="4" fill="#ffffff">
+    <animate attributeName="cx"
+      values="219;222;219;217;219"
+      dur="5s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Smile -->
+  <path d="M155 229 Q180 253 207 229"
+        fill="none"
+        stroke="#111111"
+        stroke-width="6"
+        stroke-linecap="round"/>
+
+  <!-- Cheeks -->
+  <ellipse cx="119" cy="224" rx="12" ry="6"
+           fill="#ff202b" opacity=".35"/>
+  <ellipse cx="240" cy="224" rx="12" ry="6"
+           fill="#ff202b" opacity=".35"/>
 
 </svg>
