@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>Phenomenal Wiki Board</title>
+
+<style>
+:root {
+  --red: #ed1c24;
+  --black: #111;
+  --white: #fff;
+  --grey: #f2f2f2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--grey);
+  color: var(--black);
+}
+
+header {
+  background: var(--black);
+  color: var(--white);
+  padding: 22px 16px;
+  text-align: center;
+  border-bottom: 5px solid var(--red);
+}
+
+header img {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+}
+
+header h1 {
+  margin: 8px 0;
+  font-size: 25px;
+}
+
+header p {
+  color: #ddd;
+  margin: 5px;
+}
+
+.hero {
+  padding: 35px 18px;
+  text-align: center;
+  background: white;
+}
+
+.hero h2 {
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  line-height: 1.6;
+}
+
+.search-box {
+  max-width: 650px;
+  margin: 22px auto;
+  display: flex;
+  gap: 8px;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border: 2px solid #222;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.search-box button,
+.card button {
+  background: var(--red);
+  color: white;
+  border: none;
+  padding: 13px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 22px 15px;
+}
+
+.section-title {
+  border-left: 5px solid var(--red);
+  padding-left: 12px;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 12px;
+  margin: 20px 0 35px;
+}
+
+.category {
+  background: white;
+  padding: 18px 10px;
+  text-align: center;
+  border-radius: 10px;
+  border-bottom: 3px solid var(--red);
+  font-weight: bold;
+}
+
+.articles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #00000012;
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.card p {
+  line-height: 1.5;
+}
+
+.label {
+  display: inline-block;
+  background: #eee;
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.notice {
+  background: #fff3f3;
+  border-left: 5px solid var(--red);
+  padding: 15px;
+  line-height: 1.6;
+  margin: 25px 0;
+}
+
+#resultsMessage {
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+footer {
+  background: var(--black);
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+  margin-top: 35px;
+  line-height: 1.7;
+}
+
+footer img {
+  width: 65px;
+}
+
+@media(max-width: 480px) {
+  .search-box {
+    flex-direction: column;
+  }
+
+  .hero h2 {
+    font-size: 23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="assets/phenomenal-ghost.svg"
+       alt="Phenomenal Ghost mascot">
+  <h1>PHENOMENAL WIKI BOARD</h1>
+  <p>Think. Discover. Learn. Share.</p>
+</header>
+
+<section class="hero">
+  <h2>Knowledge belongs to everyone.</h2>
+  <p>
+    Explore ideas, discover information and develop
+    the knowledge to shape your future.
+  </p>
+
+  <div class="search-box">
+    <input id="searchInput"
+      type="search"
+      placeholder="Search the knowledge library..."
+      aria-label="Search knowledge articles">
+
+    <button onclick="searchArticles()">Search</button>
+  </div>
+</section>
+
+<main>
+
+  <h2 class="section-title">Explore Knowledge</h2>
+
+  <div class="categories">
+    <div class="category">Mathematics</div>
+    <div class="category">Science</div>
+    <div class="category">Technology & AI</div>
+    <div class="category">History</div>
+    <div class="category">Geography</div>
+    <div class="category">Literature</div>
+    <div class="category">Business</div>
+    <div class="category">African Knowledge</div>
+    <div class="category">Languages</div>
+    <div class="category">General Knowledge</div>
+    <div class="category">Homework Centre</div>
+    <div class="category">Research Desk</div>
+  </div>
+
+  <h2 class="section-title">Knowledge Library</h2>
+
+  <div id="resultsMessage">
+    Explore our introductory knowledge topics.
+  </div>
+
+  <div class="articles" id="articleList">
+
+    <article class="card" data-category="technology ai science">
+      <span class="label">Technology | Introduction</span>
+      <h3>What is Artificial Intelligence?</h3>
+      <p>
+        An introduction to artificial intelligence,
+        computer systems and how machines perform
+        tasks that normally require human intelligence.
+      </p>
+      <button onclick="showArticle('ai')">Explore topic</button>
+    </article>
+
+    <article class="card" data-category="science biology">
+      <span class="label">Science | Introduction</span>
+      <h3>Understanding the Human Body</h3>
+      <p>
+        Discover the major systems of the human body
+        and how they work together.
+      </p>
+      <button onclick="showArticle('body')">Explore topic</button>
+    </article>
+
+    <article class="card" data-category="mathematics">
+      <span class="label">Mathematics | Foundation</span>
+      <h3>Introduction to Mathematics</h3>
+      <p>
+        Explore numbers, calculations, patterns
+        and mathematical problem-solving.
+      </p>
+      <button onclick="showArticle('math')">Explore topic</button>
+    </article>
+
+    <article class="card" data-category="african history">
+      <span class="label">African Knowledge</span>
+      <h3>African History and Heritage</h3>
+      <p>
+        Explore African societies, histories,
+        cultures and indigenous knowledge.
+      </p>
+      <button onclick="showArticle('africa')">Explore topic</button>
+    </article>
+
+  </div>
+
+  <div class="notice">
+    <strong>Knowledge Integrity:</strong>
+    Articles must be checked against reliable sources.
+    Unverified information must never be presented
+    as established fact. This initial library contains
+    introductory demonstrations, not fully reviewed
+    research articles.
+  </div>
+
+  <h2 class="section-title">Our Learning Mission</h2>
+
+  <p>
+    The Phenomenal Wiki Board supports children,
+    students, educators and adults through accessible
+    knowledge, responsible research and lifelong learning.
+  </p>
+
+  <p>
+    Our platform aims to support all 11 official
+    South African languages.
+  </p>
+
+</main>
+
+<footer>
+  <img src="assets/phenomenal-ghost.svg"
+       alt="Phenomenal Ghost">
+  <h3>PHENOMENAL DIGITAL & BUSINESS HUB</h3>
+  <p>Think Beyond. Build Beyond. Become Phenomenal.</p>
+  <p>Phenomenal Wiki Board | PWB-001</p>
+  <p>© 2026 Phenomenal Digital & Business Hub</p>
+</footer>
+
+<script>
+const articleData = {
+  ai: {
+    title: "What is Artificial Intelligence?",
+    text: "Artificial intelligence (AI) is a field of computer science focused on creating systems that perform tasks commonly associated with human intelligence. Examples include recognising patterns, processing language and making predictions. AI systems have different capabilities and limitations. This introductory article needs further source verification before publication."
+  },
+
+  body: {
+    title: "Understanding the Human Body",
+    text: "The human body contains interconnected systems, including the nervous, circulatory, respiratory and digestive systems. Each performs specialised functions that help the body operate. This introductory article needs review by qualified educational sources."
+  },
+
+  math: {
+    title: "Introduction to Mathematics",
+    text: "Mathematics is the study of numbers, quantities, patterns, shapes and relationships. It helps us solve problems, measure the world and understand logical relationships. This introductory article is a starting point for further learning."
+  },
+
+  africa: {
+    title: "African History and Heritage",
+    text: "African history covers diverse societies, kingdoms, communities, languages, knowledge systems and cultural traditions across the continent. Research should recognise regional diversity and include reliable historical and community sources."
+  }
+};
+
+function showArticle(id) {
+  const article = articleData[id];
+  if (!article) return;
+
+  const message = article.title + "\n\n" + article.text;
+
+  alert(message);
+}
+
+function searchArticles() {
+  const query = document
+    .getElementById("searchInput")
+    .value.toLowerCase().trim();
+
+  const cards = document.querySelectorAll(".card");
+  let found = 0;
+
+  cards.forEach(card => {
+    const content = (
+      card.innerText + " " +
+      card.dataset.category
+    ).toLowerCase();
+
+    const visible = content.includes(query);
+
+    card.style.display = visible ? "" : "none";
+
+    if (visible) found++;
+  });
+
+  document.getElementById("resultsMessage").textContent =
+    query
+      ? found + " matching topic(s) found."
+      : "Showing all introductory topics.";
+}
+
+document.getElementById("searchInput")
+  .addEventListener("input", searchArticles);
+</script>
+
+</body>
+</html>
