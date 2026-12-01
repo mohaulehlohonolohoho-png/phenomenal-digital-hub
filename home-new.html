@@ -210,6 +210,66 @@ footer strong {
     text-align: center;
   }
 }
+
+/* GHOSTY_INTERACTION_LAYER */
+.ghost {
+  cursor: pointer;
+  border-radius: 18px;
+  transition: filter .25s ease;
+}
+
+.ghost:hover,
+.ghost:focus-visible,
+.ghost.is-reacting {
+  filter: drop-shadow(0 0 32px #ed1728aa);
+}
+
+.ghost:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 8px;
+}
+
+.ghosty-message {
+  width: min(310px, 80vw);
+  min-height: 48px;
+  margin: 12px auto 0;
+  padding: 12px 16px;
+  color: white;
+  background: #241014;
+  border: 1px solid var(--red);
+  border-radius: 12px;
+  text-align: center;
+  font-size: 14px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .25s ease, transform .25s ease;
+  pointer-events: none;
+}
+
+.ghosty-message.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ghost {
+    animation: none;
+    transition: none;
+  }
+  .ghosty-message {
+    transition: none;
+  }
+  .card {
+    transition: none;
+  }
+}
+/* END GHOSTY_INTERACTION_LAYER */
+
 </style>
 </head>
 
@@ -230,7 +290,15 @@ footer strong {
   <img
     class="ghost"
     src="assets/phenomenal-ghost.svg"
-    alt="Phenomenal Ghost holding a red balloon">
+    alt="Phenomenal Ghost holding a red balloon"
+    role="button"
+    tabindex="0"
+    aria-label="Talk to Ghosty"
+    aria-describedby="ghosty-message">
+  <div id="ghosty-message" class="ghosty-message"
+       role="status" aria-live="polite">
+    Hello, visitor! Welcome to our Kingdom.
+  </div>
 
   <div class="hero-text">
     <div class="eyebrow">WELCOME TO THE KINGDOM</div>
@@ -326,6 +394,87 @@ footer strong {
   <p>Think Beyond. Build Beyond. Become Phenomenal.</p>
   <p>© 2026 Phenomenal Digital & Business Hub.</p>
 </footer>
+
+
+<script>
+/* GHOSTY_INTERACTION_LAYER */
+(() => {
+  const ghost = document.querySelector(".ghost");
+  const message = document.getElementById("ghosty-message");
+  if (!ghost || !message) return;
+
+  const greetings = [
+    "Well, well! A new visitor. Welcome to the Kingdom!",
+    "Curiosity detected. My favourite kind of visitor.",
+    "Go on, explore. There is plenty to discover here.",
+    "I'm Ghosty, your little guide around the Kingdom."
+  ];
+
+  let hideTimer;
+  let greetingIndex = 0;
+
+  function react(text) {
+    message.textContent = text;
+    message.classList.add("is-visible");
+    ghost.classList.add("is-reacting");
+
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => {
+      message.classList.remove("is-visible");
+      ghost.classList.remove("is-reacting");
+    }, 4500);
+  }
+
+  function greet() {
+    react(greetings[greetingIndex % greetings.length]);
+    greetingIndex++;
+  }
+
+  ghost.addEventListener("click", greet);
+  ghost.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      greet();
+    }
+  });
+
+  ghost.addEventListener("pointerenter", event => {
+    if (event.pointerType === "mouse") {
+      react("I see you there! Come and explore.");
+    }
+  });
+
+  ghost.addEventListener("focus", () => {
+    react("You found me! Press Enter or tap to say hello.");
+  });
+
+  document.querySelectorAll(".card").forEach(card => {
+    const title = card.querySelector("h3");
+    if (!title) return;
+
+    const department = title.textContent.trim();
+
+    card.addEventListener("pointerenter", event => {
+      if (event.pointerType === "mouse") {
+        react(department + "? Interesting choice. Let's explore!");
+      }
+    });
+
+    card.addEventListener("focus", () => {
+      react("You've selected " + department + ". Have a look around!");
+    });
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", () => {
+      if (link.textContent.trim()) {
+        react("Let's go! " + link.textContent.trim() + " awaits.");
+      }
+    });
+  });
+})();
+</script>
+<!-- END GHOSTY_INTERACTION_LAYER -->
 
 </body>
 </html>
