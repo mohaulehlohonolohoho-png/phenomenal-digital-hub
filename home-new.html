@@ -270,21 +270,73 @@ footer strong {
 }
 /* END GHOSTY_INTERACTION_LAYER */
 
+/* MISSION_001_ENHANCEMENTS */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  background: var(--red);
+  color: var(--white);
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+a:focus-visible,
+[role="button"]:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+.card-upcoming {
+  opacity: 0.8;
+}
+
+.upcoming-label {
+  margin-top: 10px;
+  color: var(--red);
+  font-weight: bold;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* END MISSION_001_ENHANCEMENTS */
+
 </style>
 </head>
 
 <body>
 
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
 <header>
   <div class="brand">PHENOMENAL <span>KINGDOM</span></div>
-  <nav>
+  <nav aria-label="Main">
     <a href="#home">Home</a>
     <a href="#departments">Departments</a>
     <a href="wiki-board.html">Wiki Board</a>
+    <a href="index.html">Main Hub</a>
   </nav>
 </header>
 
-<main>
+<main id="main-content" tabindex="-1">
 <section class="hero" id="home">
 
   <img
@@ -322,59 +374,60 @@ footer strong {
 
   <div class="grid">
 
-    <a class="card" href="business-hub.html">
-      <div class="icon">🏢</div>
+    <a class="card" href="index.html#business">
+      <div class="icon" aria-hidden="true">🏢</div>
       <h3>Business Hub</h3>
       <p>Business services, administration and digital solutions.</p>
     </a>
 
-    <a class="card" href="creative-studio.html">
-      <div class="icon">🎨</div>
+    <a class="card" href="index.html#creative">
+      <div class="icon" aria-hidden="true">🎨</div>
       <h3>Creative Studio</h3>
       <p>Storytelling, publishing, design and original creations.</p>
     </a>
 
-    <a class="card" href="digital-library.html">
-      <div class="icon">📚</div>
+    <a class="card" href="index.html#library">
+      <div class="icon" aria-hidden="true">📚</div>
       <h3>Digital Library</h3>
       <p>Explore books, publications and learning resources.</p>
     </a>
 
     <a class="card" href="wiki-board.html">
-      <div class="icon">🔎</div>
+      <div class="icon" aria-hidden="true">🔎</div>
       <h3>Wiki Board</h3>
       <p>Discover knowledge, research and educational articles.</p>
     </a>
 
-    <a class="card" href="education-centre.html">
-      <div class="icon">🎓</div>
+    <a class="card" href="index.html#digital-education">
+      <div class="icon" aria-hidden="true">🎓</div>
       <h3>Education Centre</h3>
       <p>Learning support, homework guidance and development.</p>
     </a>
 
-    <a class="card" href="gaming.html">
-      <div class="icon">🎮</div>
+    <a class="card" href="index.html#gaming">
+      <div class="icon" aria-hidden="true">🎮</div>
       <h3>Phenomenal Gaming</h3>
       <p>Gaming, entertainment and original game projects.</p>
     </a>
 
-    <a class="card" href="technology-lab.html">
-      <div class="icon">⚙️</div>
+    <a class="card" href="index.html#digital">
+      <div class="icon" aria-hidden="true">⚙️</div>
       <h3>Technology Lab</h3>
       <p>Artificial intelligence, apps and digital innovation.</p>
     </a>
 
-    <a class="card" href="remote-jobs.html">
-      <div class="icon">💼</div>
+    <a class="card" href="index.html#job-hub">
+      <div class="icon" aria-hidden="true">💼</div>
       <h3>Remote Job Hub</h3>
       <p>Explore career resources and work opportunities.</p>
     </a>
 
-    <a class="card" href="workspace.html">
-      <div class="icon">🌐</div>
+    <div class="card card-upcoming">
+      <div class="icon" aria-hidden="true">🌐</div>
       <h3>Phenomenal Workspace</h3>
       <p>A connected environment for productivity and collaboration.</p>
-    </a>
+      <p class="upcoming-label">Coming soon</p>
+    </div>
 
   </div>
 </section>

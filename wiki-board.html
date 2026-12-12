@@ -113,8 +113,83 @@ main {
   background: white;
   padding: 18px 10px;
   text-align: center;
+  border: none;
   border-radius: 10px;
   border-bottom: 3px solid var(--red);
+  font: inherit;
+  font-weight: bold;
+  color: var(--black);
+  cursor: pointer;
+}
+
+.category:hover,
+.category[aria-pressed="true"] {
+  background: var(--black);
+  color: var(--white);
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  background: var(--red);
+  color: var(--white);
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.back-nav {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.back-nav a {
+  color: var(--white);
+  font-weight: bold;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+.article-dialog {
+  max-width: 560px;
+  width: calc(100% - 32px);
+  border: none;
+  border-top: 5px solid var(--red);
+  border-radius: 10px;
+  padding: 24px;
+  line-height: 1.6;
+}
+
+.article-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.article-dialog h3 {
+  margin-top: 0;
+}
+
+.article-dialog button {
+  background: var(--red);
+  color: white;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 8px;
+  cursor: pointer;
   font-weight: bold;
 }
 
@@ -188,11 +263,19 @@ footer img {
 
 <body>
 
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
 <header>
   <img src="assets/phenomenal-ghost.svg"
+       width="85" height="85"
        alt="Phenomenal Ghost mascot">
   <h1>PHENOMENAL WIKI BOARD</h1>
   <p>Think. Discover. Learn. Share.</p>
+  <nav class="back-nav" aria-label="Site">
+    <a href="index.html">Main Hub</a>
+    <a href="home-new.html">Welcome Centre</a>
+    <a href="publications.html">Publications</a>
+  </nav>
 </header>
 
 <section class="hero">
@@ -202,38 +285,38 @@ footer img {
     the knowledge to shape your future.
   </p>
 
-  <div class="search-box">
+  <form class="search-box" role="search" id="searchForm">
     <input id="searchInput"
       type="search"
       placeholder="Search the knowledge library..."
       aria-label="Search knowledge articles">
 
-    <button onclick="searchArticles()">Search</button>
-  </div>
+    <button type="submit">Search</button>
+  </form>
 </section>
 
-<main>
+<main id="main-content" tabindex="-1">
 
   <h2 class="section-title">Explore Knowledge</h2>
 
-  <div class="categories">
-    <div class="category">Mathematics</div>
-    <div class="category">Science</div>
-    <div class="category">Technology & AI</div>
-    <div class="category">History</div>
-    <div class="category">Geography</div>
-    <div class="category">Literature</div>
-    <div class="category">Business</div>
-    <div class="category">African Knowledge</div>
-    <div class="category">Languages</div>
-    <div class="category">General Knowledge</div>
-    <div class="category">Homework Centre</div>
-    <div class="category">Research Desk</div>
+  <div class="categories" aria-label="Filter by category">
+    <button type="button" class="category" data-filter="mathematics" aria-pressed="false">Mathematics</button>
+    <button type="button" class="category" data-filter="science" aria-pressed="false">Science</button>
+    <button type="button" class="category" data-filter="technology" aria-pressed="false">Technology & AI</button>
+    <button type="button" class="category" data-filter="history" aria-pressed="false">History</button>
+    <button type="button" class="category" data-filter="geography" aria-pressed="false">Geography</button>
+    <button type="button" class="category" data-filter="literature" aria-pressed="false">Literature</button>
+    <button type="button" class="category" data-filter="business" aria-pressed="false">Business</button>
+    <button type="button" class="category" data-filter="african" aria-pressed="false">African Knowledge</button>
+    <button type="button" class="category" data-filter="languages" aria-pressed="false">Languages</button>
+    <button type="button" class="category" data-filter="general" aria-pressed="false">General Knowledge</button>
+    <button type="button" class="category" data-filter="homework" aria-pressed="false">Homework Centre</button>
+    <button type="button" class="category" data-filter="research" aria-pressed="false">Research Desk</button>
   </div>
 
   <h2 class="section-title">Knowledge Library</h2>
 
-  <div id="resultsMessage">
+  <div id="resultsMessage" role="status" aria-live="polite">
     Explore our introductory knowledge topics.
   </div>
 
@@ -247,7 +330,7 @@ footer img {
         computer systems and how machines perform
         tasks that normally require human intelligence.
       </p>
-      <button onclick="showArticle('ai')">Explore topic</button>
+      <button type="button" data-article="ai">Explore topic</button>
     </article>
 
     <article class="card" data-category="science biology">
@@ -257,7 +340,7 @@ footer img {
         Discover the major systems of the human body
         and how they work together.
       </p>
-      <button onclick="showArticle('body')">Explore topic</button>
+      <button type="button" data-article="body">Explore topic</button>
     </article>
 
     <article class="card" data-category="mathematics">
@@ -267,7 +350,7 @@ footer img {
         Explore numbers, calculations, patterns
         and mathematical problem-solving.
       </p>
-      <button onclick="showArticle('math')">Explore topic</button>
+      <button type="button" data-article="math">Explore topic</button>
     </article>
 
     <article class="card" data-category="african history">
@@ -277,7 +360,7 @@ footer img {
         Explore African societies, histories,
         cultures and indigenous knowledge.
       </p>
-      <button onclick="showArticle('africa')">Explore topic</button>
+      <button type="button" data-article="africa">Explore topic</button>
     </article>
 
   </div>
@@ -308,12 +391,21 @@ footer img {
 
 <footer>
   <img src="assets/phenomenal-ghost.svg"
-       alt="Phenomenal Ghost">
+       width="65" height="65" loading="lazy"
+       alt="">
   <h3>PHENOMENAL DIGITAL & BUSINESS HUB</h3>
   <p>Think Beyond. Build Beyond. Become Phenomenal.</p>
   <p>Phenomenal Wiki Board | PWB-001</p>
   <p>© 2026 Phenomenal Digital & Business Hub</p>
 </footer>
+
+<dialog id="articleDialog" class="article-dialog" aria-labelledby="articleDialogTitle">
+  <h3 id="articleDialogTitle"></h3>
+  <p id="articleDialogText"></p>
+  <form method="dialog">
+    <button type="submit">Close</button>
+  </form>
+</dialog>
 
 <script>
 const articleData = {
@@ -338,44 +430,75 @@ const articleData = {
   }
 };
 
+const dialog = document.getElementById("articleDialog");
+const dialogTitle = document.getElementById("articleDialogTitle");
+const dialogText = document.getElementById("articleDialogText");
+const searchInput = document.getElementById("searchInput");
+const resultsMessage = document.getElementById("resultsMessage");
+const categoryButtons = document.querySelectorAll(".category");
+let activeFilter = "";
+
 function showArticle(id) {
   const article = articleData[id];
   if (!article) return;
 
-  const message = article.title + "\n\n" + article.text;
+  dialogTitle.textContent = article.title;
+  dialogText.textContent = article.text;
 
-  alert(message);
+  if (typeof dialog.showModal === "function") {
+    dialog.showModal();
+  } else {
+    alert(article.title + "\n\n" + article.text);
+  }
 }
 
 function searchArticles() {
-  const query = document
-    .getElementById("searchInput")
-    .value.toLowerCase().trim();
-
-  const cards = document.querySelectorAll(".card");
+  const query = searchInput.value.toLowerCase().trim();
+  const cards = document.querySelectorAll("#articleList .card");
   let found = 0;
 
   cards.forEach(card => {
-    const content = (
-      card.innerText + " " +
-      card.dataset.category
-    ).toLowerCase();
+    const category = (card.dataset.category || "").toLowerCase();
+    const content = (card.textContent + " " + category).toLowerCase();
+    const matchesQuery = !query || content.includes(query);
+    const matchesFilter = !activeFilter || category.includes(activeFilter);
+    const visible = matchesQuery && matchesFilter;
 
-    const visible = content.includes(query);
-
-    card.style.display = visible ? "" : "none";
-
+    card.hidden = !visible;
     if (visible) found++;
   });
 
-  document.getElementById("resultsMessage").textContent =
-    query
-      ? found + " matching topic(s) found."
-      : "Showing all introductory topics.";
+  if (!query && !activeFilter) {
+    resultsMessage.textContent = "Showing all introductory topics.";
+  } else if (found === 0) {
+    resultsMessage.textContent = "No topics found yet. New articles are being prepared for this area.";
+  } else {
+    resultsMessage.textContent = found + " matching topic(s) found.";
+  }
 }
 
-document.getElementById("searchInput")
-  .addEventListener("input", searchArticles);
+document.getElementById("articleList").addEventListener("click", event => {
+  const button = event.target.closest("button[data-article]");
+  if (button) showArticle(button.dataset.article);
+});
+
+categoryButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    const filter = button.dataset.filter;
+    activeFilter = activeFilter === filter ? "" : filter;
+    categoryButtons.forEach(other => {
+      other.setAttribute("aria-pressed", String(other.dataset.filter === activeFilter));
+    });
+    searchArticles();
+  });
+});
+
+document.getElementById("searchForm").addEventListener("submit", event => {
+  event.preventDefault();
+  searchArticles();
+});
+
+searchInput.addEventListener("input", searchArticles);
 </script>
 
 </body>
