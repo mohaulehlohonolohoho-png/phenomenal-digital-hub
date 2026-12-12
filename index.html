@@ -7,6 +7,11 @@
   <title>Phenomenal Digital & Business Hub</title>
 
   <meta name="description" content="Business, digital technology, gaming and creativity. Think Beyond. Build Beyond. Become Phenomenal.">
+  <meta name="theme-color" content="#090909">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Phenomenal Digital & Business Hub">
+  <meta property="og:description" content="Business, digital technology, gaming and creativity. Think Beyond. Build Beyond. Become Phenomenal.">
+  <meta name="twitter:card" content="summary">
 
   <style>
     * {
@@ -259,15 +264,160 @@
     footer strong {
       color: #ffffff;
     }
+
+    /* MISSION_001_ENHANCEMENTS */
+    .skip-link {
+      position: absolute;
+      left: 12px;
+      top: -60px;
+      z-index: 100;
+      background: #e50914;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #ff202b;
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    nav a {
+      padding: 6px 2px;
+    }
+
+    nav a[aria-current="true"] {
+      color: #ff202b;
+    }
+
+    [id] {
+      scroll-margin-top: 16px;
+    }
+
+    #job-hub {
+      margin-top: 45px;
+    }
+
+    #job-hub > h3 {
+      text-align: center;
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .job-support {
+      margin-top: 20px;
+    }
+
+    .job-listing {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #292929;
+    }
+
+    .job-listing h4 {
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .job-listing a,
+    .card p a {
+      color: #ff555d;
+      overflow-wrap: anywhere;
+    }
+
+    .panel-title {
+      text-align: center;
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    #vacancy-archive > p {
+      text-align: center;
+      color: #bbbbbb;
+      max-width: 700px;
+      margin: 0 auto 20px;
+    }
+
+    #public-archive-list:empty {
+      display: none;
+    }
+
+    .card h4 {
+      margin-bottom: 8px;
+    }
+
+    .card .button {
+      margin: 14px 0 0;
+    }
+
+    .cta-row {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 640px) {
+      nav {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        gap: 6px;
+        padding: 9px 4px 4px;
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      nav a {
+        flex: 0 0 auto;
+        padding: 8px 12px;
+        border: 1px solid #292929;
+        border-radius: 999px;
+        font-size: 13px;
+        white-space: nowrap;
+      }
+
+      section {
+        padding: 48px 16px;
+      }
+
+      .card {
+        padding: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .card {
+        transition: none;
+      }
+
+      .card:hover {
+        transform: none;
+      }
+    }
+    /* END MISSION_001_ENHANCEMENTS */
     </style>
   <link rel="icon" type="image/svg+xml" href="assets/phenomenal-ghost.svg">
 </head>
 
 <body>
 
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
   <header>
     <div class="brand-lockup">
       <img src="assets/phenomenal-ghost.svg"
+           width="140" height="140" decoding="async"
            alt="Phenomenal ghost mascot holding a red balloon">
       <div class="brand-copy">
         <div class="logo">PHENOMENAL<span>.</span></div>
@@ -275,7 +425,7 @@
       </div>
     </div>
 
-    <nav>
+    <nav aria-label="Main">
       <a href="#home">Home</a>
       <a href="#business">Digital Business</a>
       <a href="#services">Digital E-Service</a>
@@ -288,7 +438,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
 
     <div class="hero" id="home">
       <p class="red">WELCOME TO OUR WORLD</p>
@@ -321,7 +471,7 @@
 
       <div class="cards">
         <div class="card">
-          <div class="icon">🎯</div>
+          <div class="icon" aria-hidden="true">🎯</div>
           <h3>Our Vision</h3>
           <p>
             To build a growing digital and business ecosystem
@@ -330,7 +480,7 @@
         </div>
 
         <div class="card">
-          <div class="icon">🚀</div>
+          <div class="icon" aria-hidden="true">🚀</div>
           <h3>Our Mission</h3>
           <p>
             To explore ideas, develop digital projects,
@@ -339,7 +489,7 @@
         </div>
 
         <div class="card">
-          <div class="icon">🤝</div>
+          <div class="icon" aria-hidden="true">🤝</div>
           <h3>Our Values</h3>
           <p>
             Creativity, integrity, continuous learning,
@@ -353,12 +503,12 @@
       <h2 class="section-title">Explore Our <span class="red">Departments</span></h2>
       <p class="section-intro">Choose a department to discover its services, projects and opportunities.</p>
       <div class="cards">
-        <div class="card"><div class="icon">💼</div><h3>Digital Business</h3><p>Business development, entrepreneurship and job opportunities.</p><a class="button" href="#business">Explore Department</a></div>
-        <div class="card"><div class="icon">🛍️</div><h3>Digital E-Service</h3><p>Browse services, prices and ordering information.</p><a class="button" href="#services">Explore Department</a></div>
-        <div class="card"><div class="icon">💻</div><h3>Digital Technology & Innovation</h3><p>Websites, applications, AI and digital solutions.</p><a class="button" href="#digital">Explore Department</a></div>
-        <div class="card"><div class="icon">🎨</div><h3>Digital Creative Studios</h3><p>Design, branding, advertising and creative production.</p><a class="button" href="#creative">Explore Department</a></div>
-        <div class="card"><div class="icon">🎮</div><h3>Digital Gaming</h3><p>Gaming projects, original games and interactive entertainment.</p><a class="button" href="#gaming">Explore Department</a></div>
-        <div class="card"><div class="icon">🎓</div><h3>Digital Education</h3><p>Education, learning, skills and personal development.</p><a class="button" href="#digital-education">Explore Department</a></div>
+        <div class="card"><div class="icon" aria-hidden="true">💼</div><h3>Digital Business</h3><p>Business development, entrepreneurship and job opportunities.</p><a class="button" href="#business">Explore Department</a></div>
+        <div class="card"><div class="icon" aria-hidden="true">🛍️</div><h3>Digital E-Service</h3><p>Browse services, prices and ordering information.</p><a class="button" href="#services">Explore Department</a></div>
+        <div class="card"><div class="icon" aria-hidden="true">💻</div><h3>Digital Technology & Innovation</h3><p>Websites, applications, AI and digital solutions.</p><a class="button" href="#digital">Explore Department</a></div>
+        <div class="card"><div class="icon" aria-hidden="true">🎨</div><h3>Digital Creative Studios</h3><p>Design, branding, advertising and creative production.</p><a class="button" href="#creative">Explore Department</a></div>
+        <div class="card"><div class="icon" aria-hidden="true">🎮</div><h3>Digital Gaming</h3><p>Gaming projects, original games and interactive entertainment.</p><a class="button" href="#gaming">Explore Department</a></div>
+        <div class="card"><div class="icon" aria-hidden="true">🎓</div><h3>Digital Education</h3><p>Education, learning, skills and personal development.</p><a class="button" href="#digital-education">Explore Department</a></div>
       </div>
     </section>
 
@@ -372,7 +522,7 @@
 
       <div class="cards">
         <div class="card">
-          <div class="icon">💼</div>
+          <div class="icon" aria-hidden="true">💼</div>
           <h3>Business Development</h3>
           <p>
             Developing ideas, exploring business models
@@ -381,7 +531,7 @@
         </div>
 
         <div class="card">
-          <div class="icon">🌍</div>
+          <div class="icon" aria-hidden="true">🌍</div>
           <h3>Networking</h3>
           <p>
             Building professional connections and exploring
@@ -390,39 +540,39 @@
         </div>
 
         <div class="card">
-          <div class="icon">🌐</div>
+          <div class="icon" aria-hidden="true">🌐</div>
           <h3>Digital Job Hub</h3>
           <p>Explore employment, remote work, freelance opportunities, internships and learnerships.</p>
           <a class="button" href="#job-hub">Explore Job Hub</a>
         </div>
 
         <div class="card">
-          <div class="icon">🚀</div>
+          <div class="icon" aria-hidden="true">🚀</div>
           <h3>Entrepreneurship &amp; Idea Development</h3>
           <p>Explore business ideas, identify customer needs, define the value of a product or service and develop practical steps towards starting a venture.</p>
         </div>
 
         <div class="card">
-          <div class="icon">📊</div>
+          <div class="icon" aria-hidden="true">📊</div>
           <h3>Business Planning &amp; Strategy</h3>
           <p>Explore business objectives, operating models, resources, costs, risks and growth strategies. Planning support can be requested through our Digital E-Service catalogue.</p>
           <a class="button" href="#services">Explore Business Planning</a>
         </div>
 
         <div class="card">
-          <div class="icon">🗂️</div>
+          <div class="icon" aria-hidden="true">🗂️</div>
           <h3>Business Administration &amp; Operations</h3>
           <p>Explore practical approaches to business organisation, administrative processes, record management, customer service and day-to-day operations.</p>
         </div>
 
         <div class="card">
-          <div class="icon">🔎</div>
+          <div class="icon" aria-hidden="true">🔎</div>
           <h3>Market &amp; Opportunity Research</h3>
           <p>Understand potential customers, competitors, market needs and emerging opportunities to support informed business decisions.</p>
         </div>
 
         <div class="card">
-          <div class="icon">🤝</div>
+          <div class="icon" aria-hidden="true">🤝</div>
           <h3>Partnerships &amp; Collaboration</h3>
           <p>Encourage professional connections, knowledge sharing and collaboration between entrepreneurs, organisations and potential business partners.</p>
           <a class="button" href="mailto:phenomenaldigitalhub@outlook.com?subject=Business%20Collaboration%20Enquiry">Make a Business Enquiry</a>
@@ -435,54 +585,42 @@
 
         <div class="cards">
           <div class="card">
-            <div class="icon">🏠</div>
+            <div class="icon" aria-hidden="true">🏠</div>
             <h3>Remote Jobs</h3>
             <p>Explore work-from-home and remote employment opportunities.</p>
             <p>Vacancies will be published here as they are identified and checked.</p>
           </div>
 
           <div class="card">
-            <div class="icon">🇿🇦</div>
+            <div class="icon" aria-hidden="true">🇿🇦</div>
             <h3>Local Employment</h3>
             <p>Explore employment opportunities across South Africa.</p>
-            <div class="job-listing">
-              <h4>Civic Services Supervisor</h4>
-              <p><strong>Employer:</strong> Department of Home Affairs</p>
-              <p><strong>Location:</strong> Welkom, Free State</p>
-              <p><strong>Posts:</strong> 1</p>
-              <p><strong>Salary:</strong> R413,001–R486,501 per annum (Level 08)</p>
-              <p><strong>Reference:</strong> HRMC 77/26/2c</p>
-              <p><strong>Minimum requirements:</strong> An NQF Level 6 undergraduate qualification in Public Management, Public Administration, Operations, Business Management, Management, Administration, Law or Social Science, recognised by SAQA, plus at least two years' operations experience in a client or customer-service environment. Civic or Immigration Operations experience and a driver's licence may be an added advantage.</p>
-              <p><strong>Closing date:</strong> 4 December 2026</p>
-              <p><strong>Advert source:</strong> DPSA Vacancy Circular 42 of 2026.</p>
-              <p><a href="https://www.dpsa.gov.za/dpsa2g/documents/vacancies/2026/PSV%20CIRCULAR%2042%20of%202026.pdf" target="_blank" rel="noopener">View official vacancy circular</a></p>
-              <p><a href="https://erecruitment.dha.gov.za" target="_blank" rel="noopener">Apply through the Department of Home Affairs</a></p>
-              <p><em>Listing checked: 27 November 2026. Applicants should confirm the full requirements and submission instructions in the official advert.</em></p>
-            </div>
+            <p>Vacancies will be published here as they are identified and checked. Closed listings are kept in the <a href="#vacancy-archive">Vacancy Archive</a>.</p>
           </div>
 
           <div class="card">
-            <div class="icon">🌍</div>
+            <div class="icon" aria-hidden="true">🌍</div>
             <h3>International Opportunities</h3>
             <p>Explore international vacancies open to applicants from different countries.</p>
             <p>Vacancies will be published here as they are identified and checked.</p>
           </div>
 
           <div class="card">
-            <div class="icon">💻</div>
+            <div class="icon" aria-hidden="true">💻</div>
             <h3>Freelance & Online Work</h3>
             <p>Discover freelance projects, online work platforms and independent service opportunities.</p>
             <p>Opportunities will be published here as they are identified and checked.</p>
           </div>
 
           <div class="card">
-            <div class="icon">🎓</div>
+            <div class="icon" aria-hidden="true">🎓</div>
             <h3>Internships & Learnerships</h3>
             <p>Explore workplace experience, skills development programmes, internships and learnerships.</p>
             <p>Opportunities will be published here as they are identified and checked.</p>
           </div>
         </div>
 
+        <div class="cards job-support">
         <div class="card">
           <h3>Prepare for Your Application</h3>
           <p>Keep your CV updated and prepare the supporting documents required by the employer.</p>
@@ -494,7 +632,7 @@
           <p>Verify vacancies through the original employer. Never pay someone who promises to guarantee employment. Protect your banking details, passwords and personal information.</p>
         </div>
         <div class="card">
-          <div class="icon">📩</div>
+          <div class="icon" aria-hidden="true">📩</div>
           <h3>Employer & Recruiter Submissions</h3>
           <p>Employers and recruitment organisations can submit verified employment opportunities for consideration on the Phenomenal Digital Job Hub.</p>
           <p>Please provide the original vacancy advert, employer details, requirements, location, closing date and official application link.</p>
@@ -503,16 +641,17 @@
             Submit a Vacancy
           </a>
         </div>
+        </div>
       </div>
 </section>
 
 
 
-<section id="vacancy-archive" class="panel">
-  <h3>Vacancy Archive</h3>
+<section id="vacancy-archive" aria-labelledby="vacancy-archive-title">
+  <h2 class="panel-title" id="vacancy-archive-title">Vacancy Archive</h2>
   <p>Historical employment opportunities retained for reference. Archived vacancies are no longer open for applications.</p>
   <p id="public-archive-empty">No vacancies have been archived yet.</p>
-  <div id="public-archive-list"></div>
+  <div id="public-archive-list" class="cards"></div>
 </section>
 
 <section id="services">
@@ -536,7 +675,7 @@
   <div class="cards">
 
     <div class="card">
-      <div class="icon">📄</div>
+      <div class="icon" aria-hidden="true">📄</div>
       <span class="service-tag">Career Services</span>
       <h3>CV Preparation</h3>
       <p>Professional CV preparation for traditional employment,
@@ -546,7 +685,7 @@
     </div>
 
     <div class="card">
-      <div class="icon">⌨️</div>
+      <div class="icon" aria-hidden="true">⌨️</div>
       <span class="service-tag">Administration</span>
       <h3>Document Typing</h3>
       <p>Typing and formatting of letters, business documents
@@ -556,7 +695,7 @@
     </div>
 
     <div class="card">
-      <div class="icon">🎨</div>
+      <div class="icon" aria-hidden="true">🎨</div>
       <span class="service-tag">Creative Services</span>
       <h3>Business Posters & Advertisements</h3>
       <p>Promotional designs to help businesses communicate
@@ -566,7 +705,7 @@
     </div>
 
     <div class="card">
-      <div class="icon">💼</div>
+      <div class="icon" aria-hidden="true">💼</div>
       <span class="service-tag">Business Services</span>
       <h3>Business Profiles</h3>
       <p>Professional business profiles presenting your organisation,
@@ -576,7 +715,7 @@
     </div>
 
     <div class="card">
-      <div class="icon">💻</div>
+      <div class="icon" aria-hidden="true">💻</div>
       <span class="service-tag">Technology</span>
       <h3>Basic Website Development</h3>
       <p>Starter websites for individuals, small businesses
@@ -586,7 +725,7 @@
     </div>
 
     <div class="card">
-      <div class="icon">📊</div>
+      <div class="icon" aria-hidden="true">📊</div>
       <span class="service-tag">Business Development</span>
       <h3>Business Planning</h3>
       <p>Business ideas, development planning and entrepreneurial
@@ -610,31 +749,31 @@
 
   <div class="cards">
     <div class="card">
-      <div class="icon">🛍️</div>
+      <div class="icon" aria-hidden="true">🛍️</div>
       <h3>1. Choose a Service</h3>
       <p>Browse our service catalogue and select the service you need.</p>
     </div>
 
     <div class="card">
-      <div class="icon">📲</div>
+      <div class="icon" aria-hidden="true">📲</div>
       <h3>2. Submit Your Enquiry</h3>
       <p>Click the WhatsApp button and complete the enquiry details.</p>
     </div>
 
     <div class="card">
-      <div class="icon">📎</div>
+      <div class="icon" aria-hidden="true">📎</div>
       <h3>3. Provide Documents</h3>
       <p>Attach relevant CVs, business information, images or supporting documents.</p>
     </div>
 
     <div class="card">
-      <div class="icon">📋</div>
+      <div class="icon" aria-hidden="true">📋</div>
       <h3>4. Receive Confirmation</h3>
       <p>We review your request, confirm the requirements and provide a quotation where applicable.</p>
     </div>
 
     <div class="card">
-      <div class="icon">🚀</div>
+      <div class="icon" aria-hidden="true">🚀</div>
       <h3>5. Approve and Begin</h3>
       <p>Once the scope, price and payment arrangements are agreed, we begin the work.</p>
     </div>
@@ -656,7 +795,7 @@
 
       <div class="cards">
         <div class="card">
-          <div class="icon">💻</div>
+          <div class="icon" aria-hidden="true">💻</div>
           <h3>Web Development</h3>
           <p>
             Creating responsive websites, online platforms and useful
@@ -666,7 +805,7 @@
         </div>
 
         <div class="card">
-          <div class="icon">📱</div>
+          <div class="icon" aria-hidden="true">📱</div>
           <h3>Application Development</h3>
           <p>
             Exploring the design, development and testing of mobile
@@ -675,7 +814,7 @@
         </div>
 
         <div class="card">
-          <div class="icon">🤖</div>
+          <div class="icon" aria-hidden="true">🤖</div>
           <h3>Artificial Intelligence & Automation</h3>
           <p>
             Exploring responsible AI applications, intelligent assistants,
@@ -684,7 +823,7 @@
         </div>
 
         <div class="card">
-          <div class="icon">⚙️</div>
+          <div class="icon" aria-hidden="true">⚙️</div>
           <h3>Digital Systems & Tools</h3>
           <p>
             Designing and exploring digital systems, productivity tools,
@@ -693,7 +832,7 @@
         </div>
 
         <div class="card">
-          <div class="icon">🔗</div>
+          <div class="icon" aria-hidden="true">🔗</div>
           <h3>Web3 & Decentralised Technology</h3>
           <p>
             Researching blockchain technology, decentralised applications,
@@ -702,7 +841,7 @@
         </div>
 
         <div class="card">
-          <div class="icon">🧪</div>
+          <div class="icon" aria-hidden="true">🧪</div>
           <h3>Technology Research & Prototyping</h3>
           <p>
             Investigating emerging technologies, testing ideas and
@@ -729,22 +868,27 @@
 
       <div class="cards">
         <div class="card">
-          <div class="icon">📖</div>
+          <div class="icon" aria-hidden="true">📖</div>
           <h3>Phenomenal Publications</h3>
           <p>Explore the Power Book series, original publications and inspirational writing.</p>
           <a class="button" href="publications.html">Read Publications</a>
         </div>
 
-
+        <div class="card">
+          <div class="icon" aria-hidden="true">🔎</div>
+          <h3>Phenomenal Wiki Board</h3>
+          <p>Search introductory knowledge topics across science, technology, mathematics and African heritage.</p>
+          <a class="button" href="wiki-board.html">Open the Wiki Board</a>
+        </div>
 
         <div class="card">
-          <div class="icon">💼</div>
+          <div class="icon" aria-hidden="true">💼</div>
           <h3>Business & Entrepreneurship</h3>
           <p>Knowledge about business development, entrepreneurship and innovation.</p>
         </div>
 
         <div class="card">
-          <div class="icon">🌍</div>
+          <div class="icon" aria-hidden="true">🌍</div>
           <h3>African Stories & Heritage</h3>
           <p>Discover African storytelling, culture, heritage and original creative works.</p>
         </div>
@@ -765,43 +909,43 @@
 
   <div class="cards">
     <div class="card">
-      <div class="icon">🎓</div>
+      <div class="icon" aria-hidden="true">🎓</div>
       <h3>Education & Learning</h3>
       <p>Educational resources, study materials, digital courses, tutorials, research and practical skills development.</p>
     </div>
 
     <div class="card">
-      <div class="icon">🌱</div>
+      <div class="icon" aria-hidden="true">🌱</div>
       <h3>Personal Development & Leadership</h3>
       <p>Self-improvement, leadership, communication, life skills, confidence and professional development.</p>
     </div>
 
     <div class="card">
-      <div class="icon">💻</div>
+      <div class="icon" aria-hidden="true">💻</div>
       <h3>Digital Literacy & Technology Skills</h3>
       <p>Building practical digital skills, computer literacy, responsible technology use and confidence with digital tools.</p>
     </div>
 
     <div class="card">
-      <div class="icon">🧭</div>
+      <div class="icon" aria-hidden="true">🧭</div>
       <h3>Career & Workplace Readiness</h3>
       <p>Workplace preparation, professional communication, career awareness and guidance for employment opportunities.</p>
     </div>
 
     <div class="card">
-      <div class="icon">💡</div>
+      <div class="icon" aria-hidden="true">💡</div>
       <h3>Entrepreneurship & Practical Skills</h3>
       <p>Developing creative thinking, problem-solving, business awareness and practical skills for turning ideas into action.</p>
     </div>
 
     <div class="card">
-      <div class="icon">🗣️</div>
+      <div class="icon" aria-hidden="true">🗣️</div>
       <h3>Language Learning & Communication</h3>
       <p>Supporting language development, communication and learning across South Africa's diverse linguistic communities.</p>
     </div>
 
     <div class="card">
-      <div class="icon">🔎</div>
+      <div class="icon" aria-hidden="true">🔎</div>
       <h3>Research, Knowledge & Lifelong Learning</h3>
       <p>Encouraging research, independent learning, knowledge sharing and continuous personal and professional growth.</p>
     </div>
@@ -818,50 +962,50 @@
 
   <div class="cards">
     <div class="card">
-      <div class="icon">🏆</div>
+      <div class="icon" aria-hidden="true">🏆</div>
       <h3>Gaming Content & Community</h3>
       <p>Gameplay, game reviews, creative gaming projects and community engagement.</p>
     </div>
 
     <div class="card">
-      <div class="icon">🕹️</div>
+      <div class="icon" aria-hidden="true">🕹️</div>
       <h3>Gaming Technology & Innovation</h3>
       <p>Exploring gaming technology, emerging tools, esports and responsible gaming opportunities.</p>
     </div>
 
     <div class="card">
-      <div class="icon">🎮</div>
+      <div class="icon" aria-hidden="true">🎮</div>
       <h3>Game Design & Development</h3>
       <p>Developing original game concepts, characters, mechanics, environments and playable experiences.</p>
     </div>
 
     <div class="card">
-      <div class="icon">🌍</div>
+      <div class="icon" aria-hidden="true">🌍</div>
       <h3>African Gaming & Folklore</h3>
       <p>Transforming African stories, folklore, heritage and imagination into original gaming experiences.</p>
     </div>
 
     <div class="card">
-      <div class="icon">🥇</div>
+      <div class="icon" aria-hidden="true">🥇</div>
       <h3>Esports & Competitive Gaming</h3>
       <p>Exploring competitive gaming, tournaments, player development and gaming communities.</p>
     </div>
 
     <div class="card">
-      <div class="icon">🌌</div>
+      <div class="icon" aria-hidden="true">🌌</div>
       <h3>Interactive Experiences & Digital Worlds</h3>
       <p>Creating interactive environments, digital adventures and imaginative virtual worlds.</p>
     </div>
 
     <div class="card">
-      <div class="icon">🎥</div>
+      <div class="icon" aria-hidden="true">🎥</div>
       <h3>Gaming Media & Entertainment</h3>
       <p>Gaming videos, storytelling, entertainment content and creative media production.</p>
     </div>
   </div>
 
   <div class="card">
-    <div class="icon">👻</div>
+    <div class="icon" aria-hidden="true">👻</div>
     <h3>Featured Original Project: The Golden Shaft Chronicles</h3>
     <p>
       An African folklore-inspired supernatural adventure set in Virginia,
@@ -873,8 +1017,8 @@
     </p>
   </div>
 
-  <p>
-    <a class="btn" href="mailto:phenomenaldigitalhub@outlook.com?subject=Gaming%20Project%20Enquiry">Discuss a Gaming Project</a>
+  <p class="cta-row">
+    <a class="button" href="mailto:phenomenaldigitalhub@outlook.com?subject=Gaming%20Project%20Enquiry">Discuss a Gaming Project</a>
   </p>
 </section>
 
@@ -887,51 +1031,51 @@
 
   <div class="cards">
     <div class="card">
-      <div class="icon">🎨</div>
+      <div class="icon" aria-hidden="true">🎨</div>
       <h3>Graphic Design & Visual Identity</h3>
       <p>Logos, promotional artwork, digital graphics and visual communication.</p>
     </div>
 
     <div class="card">
-      <div class="icon">✨</div>
+      <div class="icon" aria-hidden="true">✨</div>
       <h3>Branding & Creative Direction</h3>
       <p>Building distinctive brand identities, creative concepts and visual styles.</p>
     </div>
 
     <div class="card">
-      <div class="icon">📢</div>
+      <div class="icon" aria-hidden="true">📢</div>
       <h3>Digital Advertising & Marketing</h3>
       <p>Creative advertising materials and digital promotional campaigns.</p>
     </div>
 
     <div class="card">
-      <div class="icon">📱</div>
+      <div class="icon" aria-hidden="true">📱</div>
       <h3>Social Media Content</h3>
       <p>Creative content, campaign concepts and promotional materials for digital platforms.</p>
     </div>
 
     <div class="card">
-      <div class="icon">🎬</div>
+      <div class="icon" aria-hidden="true">🎬</div>
       <h3>Video & Multimedia Production</h3>
       <p>Video concepts, visual storytelling and multimedia creative projects.</p>
     </div>
 
     <div class="card">
-      <div class="icon">✍️</div>
+      <div class="icon" aria-hidden="true">✍️</div>
       <h3>Creative Writing & Storytelling</h3>
       <p>Original stories, scripts, written concepts and creative development.</p>
     </div>
 
     <div class="card">
-      <div class="icon">📚</div>
+      <div class="icon" aria-hidden="true">📚</div>
       <h3>Digital Publications & Book Design</h3>
       <p>Book covers, digital publication layouts and creative publishing support.</p>
-      <a class="btn" href="publications.html">Explore Publications</a>
+      <a class="button" href="publications.html">Explore Publications</a>
     </div>
   </div>
 
-  <p>
-    <a class="btn" href="mailto:phenomenaldigitalhub@outlook.com?subject=Creative%20Project%20Enquiry">Discuss a Creative Project</a>
+  <p class="cta-row">
+    <a class="button" href="mailto:phenomenaldigitalhub@outlook.com?subject=Creative%20Project%20Enquiry">Discuss a Creative Project</a>
   </p>
 </section>
 
@@ -1024,7 +1168,7 @@
 
         records.forEach(record => {
           const card = document.createElement("article");
-          card.className = "panel";
+          card.className = "card";
 
           const heading = document.createElement("h4");
           heading.textContent = record.title || "Archived vacancy";
@@ -1037,7 +1181,7 @@
             ["Salary", record.salary],
             ["Reference", record.reference],
             ["Closing date", record.closing],
-            ["Archived", record.archivedAt ? new Date(record.archivedAt).toLocaleDateString() : ""],
+            ["Archived", record.archivedAt ? new Date(record.archivedAt).toLocaleDateString("en-ZA", { day: "numeric", month: "long", year: "numeric" }) : ""],
             ["Requirements", record.requirements]
           ];
 
